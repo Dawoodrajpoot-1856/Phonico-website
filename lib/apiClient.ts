@@ -11,17 +11,16 @@ export async function apiClient<T>(
   const { params, headers, ...customOptions } = options;
 
   let url = `${BASE_URL}${endpoint}`;
+
   if (params) {
     const searchParams = new URLSearchParams(params);
     url += `?${searchParams.toString()}`;
   }
-
   const defaultHeaders: HeadersInit = {
     "Content-Type": "application/json",
     Accept: "application/json",
     ...headers,
   };
-
   let res: Response;
 
   try {
@@ -31,12 +30,14 @@ export async function apiClient<T>(
     });
   } catch (error: any) {
     const cause = error?.cause;
+
     console.error(
-      "apiClient network error:",
+      "[apiClient] Request failed:",
       url,
       cause?.code,
       cause?.message || error?.message,
     );
+
     throw new Error(
       cause?.code
         ? `Network error (${cause.code}): ${cause.message || ""}`
@@ -45,6 +46,7 @@ export async function apiClient<T>(
   }
 
   let data: any;
+
   try {
     data = await res.json();
   } catch {
@@ -56,7 +58,10 @@ export async function apiClient<T>(
 
     if (data.errors) {
       const firstErrorKey = Object.keys(data.errors)[0];
-      errorMessage = data.errors[firstErrorKey][0];
+
+      if (firstErrorKey && data.errors[firstErrorKey]?.[0]) {
+        errorMessage = data.errors[firstErrorKey][0];
+      }
     }
 
     throw new Error(errorMessage);

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const Package = () => {
+const Line = () => {
   return (
     <div>
       <div className="mt-10 px-4 sm:px-6 lg:px-8">
@@ -110,4 +110,4 @@ const Package = () => {
   );
 };
 
-export default Package;
+export default Line;

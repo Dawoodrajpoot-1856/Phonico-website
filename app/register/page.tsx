@@ -22,30 +22,29 @@ const RegisterPage = () => {
   const router = useRouter();
 
   const handleSendOtp = async () => {
-    if (!formData.email) {
+    if (!formData.email.trim()) {
       setErrorMessage("Please enter your email first.");
       return;
     }
+
     setIsLoading(true);
     setErrorMessage("");
     setIsAlreadyRegistered(false);
 
     try {
-      await getOtp(formData.email);
+      await getOtp(formData.email.trim());
       setIsOtpSent(true);
-    } catch (err: any) {
-      let msg = err?.message || "";
-      if (msg === "T" || msg.length <= 2) {
-        msg = "Account already registered or invalid email!";
-      }
-      setErrorMessage(msg);
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Unable to send OTP. Please try again.";
 
-      if (
-        msg.toLowerCase().includes("already") ||
-        msg.toLowerCase().includes("exist") ||
-        msg.includes("T")
-      ) {
+      setErrorMessage(message);
+
+      if (message === "ACCOUNT_ALREADY_EXISTS") {
         setIsAlreadyRegistered(true);
+        setErrorMessage("This email is already registered. Please log in.");
       }
     } finally {
       setIsLoading(false);

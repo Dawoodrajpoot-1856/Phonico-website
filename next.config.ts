@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
 // cache componnets     route hata k api function bnana h
 //  jo api server pa h woh servcer pa ho aur jp client ki h client pa ho
 //  next auth ma seesion sa lekar aik aik cheez krni h aik aik cheez krni h jwt kia h sab kuch

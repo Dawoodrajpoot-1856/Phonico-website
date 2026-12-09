@@ -12,7 +12,7 @@ export default async function BlogPage({
   return (
     <Suspense
       fallback={
-        <div className="max-w-[1270px] mx-auto px-4 py-8 animate-pulse">
+        <div className="max-w-317.5 mx-auto px-4 py-8 animate-pulse">
           <div className="h-48 rounded-3xl bg-gray-100" />
           <div className="h-8 w-48 mt-10 rounded bg-gray-100" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
@@ -22,7 +22,7 @@ export default async function BlogPage({
           </div>
         </div>
       }
-    >
+    > 
       <BlogsServer initialBlogs={initialBlogs} searchParams={searchParams} />
     </Suspense>
   );
